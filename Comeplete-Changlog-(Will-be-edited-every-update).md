@@ -1,6 +1,6 @@
 # RE4 Mercenaries Development Changelog v4
 
-This summarizes changes discussed during development. Some features were later revised or removed, and not every change was tested in-game.
+This summarizes changes discussed during development. Some features were later revised or removed, and no changes was tested inside multiplayer in-game.
 
 ## Loadout and lobby
 
@@ -18,8 +18,6 @@ This summarizes changes discussed during development. Some features were later r
 - Added TFA-VOX pack selection for player models.
 - Fixed VOX assignment to use TFA-VOX’s `TFAVOX_Models` table, a gamemode network message, and local JSON storage for assignments across map sessions.
 - Fixed selected models not applying immediately when the player was dead or in the lobby.
-- Removed the custom pose model, bone merge, cosmetic weapon display, and extra.txt/AHL lobby animations after that approach was scrapped. Lobby cards now show selected player models with a standard idle.
-- Removed temporary bone-merge diagnostics and IK changes.
 
 ## Rounds, countdown, and results
 
@@ -28,37 +26,26 @@ This summarizes changes discussed during development. Some features were later r
 - Fixed the pre-round countdown audio and made `countdown.ogg` play once for each displayed number.
 - Added result rank and score-count UI sound playback.
 
-## Progression and gameplay
+## New Progression and gameplay
 
 - Added persistent player and weapon levels, experience, and Merc Points using local JSON storage.
 - Awarded shared player experience from the final score and weapon experience from kills made with each weapon.
 - Added skill purchases, ownership, equipping up to three skills, and admin commands for progression management.
 - Added enemy level scaling based on the highest-level player in the lobby, including higher enemy health.
 - Set the grenade ammunition maximum to five.
-- Updated enemy health bars toward the purple style in the reference image.
+- Updated enemy health bars to look and feel like the ones featured in RE Revelations 2's Raid mode.
 - Worked on spawn-system memory use, performance, and health-bar visibility.
 - Improved weapon category handling for realistic weapon class names.
 
 ## Lobby visuals
 
-- Added a lobby background and arranged player previews to resemble a shared game-lobby scene.
-- Tuned preview zoom and framing to show more of each character.
-
-## NPC movement
-
-- Set Garrador walk speed to `150` and run speed to `300`, based on explicit values found in another installed DrGBase NPC definition. The Brute file did not specify numeric speeds, so matching its inherited runtime values was not confirmed.
+- Added a new lobby system and lobby background and arranged player previews to resemble a shared game-lobby scene. Has not been tested in multiplayer yet.
 
 ## Camera and movement
 
-- Created a separate Sandbox-only camera and movement test addon.
+- Created a new thirdperson camera and movement system based on a mix of RE6 and RE REV2.
 - Added separate console toggles for the over-the-shoulder camera and camera-relative movement.
-- Added collision tracing, camera smoothing, walk, aim, sprint, and crouch camera presets, shoulder swapping, zoom adjustment, and a debug overlay.
-- Adjusted movement so camera and character facing stay aligned while moving or aiming. Tuned the crouch camera based on screenshots.
-- Ported the prototype into the gamemode as a client module with `re4m_thirdperson` and `re4m_movement` commands. The separate Sandbox addon remains available for testing.
+- Added collision tracing, camera smoothing, walk, aim, sprint, and crouch camera presets, shoulder swapping and zoom adjustment.
+- Ported the prototype into the gamemode as a client module with `re4m_thirdperson` and `re4m_movement` commands.
 
-## Investigation
-
-- Investigated a Sandbox playermodel-selector error involving a missing `GetAllPlayerModels` function without editing Garry’s Mod base files.
-- Identified RE5 DrGBase NPC classes linked to the gamemode’s enemy theme configuration.
-
-This changelog summarizes work from the conversation. It is not a repository audit and does not confirm that every item remains in its original form or has been tested in-game.
+This summary of changes does not confirm that every item remains in its original form but has been added and changed throughout the pre-update release.

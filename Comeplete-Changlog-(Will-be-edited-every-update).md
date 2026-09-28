@@ -28,6 +28,7 @@ This summarizes changes discussed during development. Some features were later r
 
 ## New Progression and gameplay
 
+- Added RE4/9 style parry system, Must be bound with `bind G re4m_parry` via console.
 - Added persistent player and weapon levels, experience, and Merc Points using local JSON storage.
 - Awarded shared player experience from the final score and weapon experience from kills made with each weapon.
 - Added skill purchases, ownership, equipping up to three skills, and admin commands for progression management.
